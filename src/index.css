@@ -1,0 +1,251 @@
+/* Palette and type carried over from the Knee to 10K artifact. System fonts only,
+   so the installed PWA renders the same offline. */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --ink: #17202c;
+  --muted: #5b6676;
+  --line: #d6dce4;
+  --accent: #2448c9;
+  --accent-soft: #e2e8fb;
+  --ok: #1d7a4a;
+  --ok-soft: #dcf0e4;
+  --warn: #a35a00;
+  --warn-soft: #fbead2;
+  --bad: #b3261e;
+  --bad-soft: #f8dcd9;
+  --deload: #6a4fb3;
+  --deload-soft: #ebe5f8;
+  --display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11161e;
+    --surface: #19202b;
+    --ink: #e6ebf2;
+    --muted: #9aa5b4;
+    --line: #2c3644;
+    --accent: #7d9bff;
+    --accent-soft: #1f2a4a;
+    --ok: #5fcf93;
+    --ok-soft: #173326;
+    --warn: #f0a640;
+    --warn-soft: #3a2a12;
+    --bad: #ff8a80;
+    --bad-soft: #3d1c1a;
+    --deload: #b7a3f0;
+    --deload-soft: #2a2343;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+.shell {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 14px;
+}
+
+header {
+  display: grid;
+  gap: 4px;
+}
+
+.eyebrow {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(36px, 9vw, 60px);
+  line-height: 0.95;
+  margin: 0;
+}
+
+.sub {
+  color: var(--muted);
+  margin: 0;
+}
+
+.rule {
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.rule strong {
+  font-family: var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.notice {
+  margin: 0;
+  background: var(--warn-soft);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.week {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.week.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.week.past {
+  opacity: 0.8;
+}
+
+.wk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.wk-num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.pill.now {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.pill.deload {
+  background: var(--deload-soft);
+  color: var(--deload);
+}
+
+.pill.race {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.pill.phase {
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.sessions {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .sessions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .sessions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sess {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  background: var(--bg);
+}
+
+.sess.rest {
+  border-style: dashed;
+  background: transparent;
+}
+
+.sess .lbl {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sess .ttl {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.sess.rest .ttl {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.sess .what {
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.build {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
